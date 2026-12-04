@@ -1,0 +1,60 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    height: auto;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(109.53deg, rgba(124, 58, 237, 0.1) 0.6%, rgba(59, 130, 246, 0.08) 99.4%);
+    gap: 6px;
+    padding: 5px 20px;
+}
+
+.title {
+    margin: 0 auto;
+}
+
+label {
+    padding-right: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 150%;
+}
+
+.addMovieBtn {
+    width: 100px;
+    height: 30px;
+    border: none;
+    background-color: #7c3aed;
+    color: white;
+    font-size: 14px;
+    line-height: 143%;
+    font-family: "Outfit", sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    margin: 0 auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+input {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #62748e;
+    font-family: "Outfit", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    padding-left: 12px;
+}
+
+.error{
+    font-weight: 400;
+    color: #f53e3e;
+}
+
+.success {
+    font-weight: 400;
+    color: #00d492
+}

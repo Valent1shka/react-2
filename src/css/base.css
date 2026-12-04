@@ -1,0 +1,32 @@
+.container {
+    width: 312px;
+    margin-inline: auto;
+
+    @media (min-width: 768px) {
+        width: 720px
+    }
+
+    @media (min-width: 1280px) {
+        width: 1152px
+    }
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+.wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

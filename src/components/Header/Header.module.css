@@ -1,0 +1,70 @@
+.menu {
+    display: none;
+
+    @media (min-width: 768px) {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+}
+
+.header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    background: rgba(7, 9, 26, 0.9);
+    padding: 16px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.logo {
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 156%;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.link {
+    font-family: "Outfit", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 143%;
+    text-align: center;
+    color: #90a1b9;
+    padding: 8px 16px;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.link:hover,
+.link:active,
+.link:focus {
+    background: #7c3aed;
+    color: #fff;
+}
+
+.seacrh {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 7px 12px 7px 34px;
+    background: rgba(255, 255, 255, 0.05);
+    font-family: "Outfit", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: #62748e;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
