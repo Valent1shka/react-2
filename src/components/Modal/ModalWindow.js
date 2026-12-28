@@ -7,22 +7,22 @@ import styles from './ModalWindow.module.css'
 export default class ModalWindow extends Component {
 
     render() {
-        const { name, descrioption, release, genre, rating, type, image, onClose } = this.props
+        const { title, overview, release, genre, vote_average, type, image, onClose } = this.props
         return (
             <div className={styles.backdrop}>
                 <div className={styles.modal}>
                     {image && <img className={styles.image}
                         src={image}
-                        alt={name}
+                        alt={title}
                         onError={(e) => {
                             e.currentTarget.src = breakIcon
                         }} />}
 
                     <div className={styles.content}>
                         {type && <span className={styles.type}>{type === "cartoon" ? "мультфільм" : "фільм"}</span>}
-                        {name && <h3 className={styles.title}>{name}</h3>}
+                        {title && <h3 className={styles.title}>{title}</h3>}
                         <div className={styles.meta}>
-                            {rating && <span className={styles.rating}><FaStar className={styles.star} />{rating}</span>}
+                            {vote_average && <span className={styles.vote_average}><FaStar className={styles.star} />{vote_average.toFixed(1)}</span>}
                             {release && <span className={styles.release}>{release}</span>}
                         </div>
 
@@ -30,7 +30,8 @@ export default class ModalWindow extends Component {
                             {genre && genre.map((item, index) => <li className={styles.genre} key={index}>{item}</li>)}
                         </ul>
 
-                        {descrioption && <p className={styles.descrioption}>{descrioption}</p>}
+                        <p className={styles.overview}>{overview ? overview : "Опису до фільму немає!"}</p>
+                        
                     </div>
 
                     <button onClick={onClose} className={styles.close}><IoMdCloseCircleOutline /></button>

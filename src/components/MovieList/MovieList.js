@@ -20,6 +20,8 @@ export default class MovieList extends Component {
     render() {
         const { movies, favoriteMoviesCounterToggle, favoriteMoviesIds = [] } = this.props;
 
+        console.log(movies)
+
         return (
             <>
                 <div>

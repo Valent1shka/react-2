@@ -21,18 +21,18 @@ export default function MovieCard({ card, favoriteMoviesCounterToggle, onOpenMov
             </div>
 
             <div className={cardStyles.wrapper}>
-                <h2 className={cardStyles.title}>{card.name}</h2>
+                <h2 className={cardStyles.title}>{card.title}</h2>
                 <div className={cardStyles.container}>
                     <span className={cardStyles.rating}>
                         {" "}
-                        <FaStar className={cardStyles["raiting-icon"]} /> {card.rating}
+                        <FaStar className={cardStyles["raiting-icon"]} /> {card.vote_average.toFixed(1)}
                     </span>
 
                     <ul className={cardStyles.genres}>
-                        {card.genre.map((item, index) => {
+                        {card.genres.map((item, index) => {
                             return (
                                 <li className={cardStyles.genre} key={index}>
-                                    {item}
+                                    {item.name}
                                 </li>
                             );
                         })}
@@ -41,8 +41,8 @@ export default function MovieCard({ card, favoriteMoviesCounterToggle, onOpenMov
             </div>
 
             <div className={cardStyles.tabs}>
-                {card.popular && <span className={cardStyles.popular}>Popular</span>}
-                {card.new && <span className={cardStyles.new}>New</span>}
+                {card.vote_average >= 7.5 && <span className={cardStyles.popular}>Popular</span>}
+                {card.release >= new Date().getFullYear() && <span className={cardStyles.new}>New</span>}
             </div>
 
             {/* {card.favorites && <span className={cardStyles.favorite}><FaHeart className={cardStyles["favorite-icon"]}/></span>} */}

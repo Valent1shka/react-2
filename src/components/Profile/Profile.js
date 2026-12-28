@@ -1,4 +1,3 @@
-import PropTypes from "prop-types"
 import styles from './Profile.module.css'
 import { Component } from "react"
 // export default function Profile({ name, online }) {

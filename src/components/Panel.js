@@ -1,5 +1,3 @@
-import { Children } from "react";
-
 export default function Panel({ title, children }) {
 
 

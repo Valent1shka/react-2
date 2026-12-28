@@ -2,7 +2,6 @@ import PropTypes from "prop-types";
 import styled from 'styled-components';
 import styles from './Hero.module.css';
 import { FaStar } from "react-icons/fa";
-import { TfiLayoutLineSolid } from "react-icons/tfi";
 
 const FeaturedSpan = styled.span`
         font-family: "Outfit", sans-serif;
@@ -46,31 +45,39 @@ const Button = styled.button`
 
 export default function Hero({ movie }) {
 
+    if (!movie) {
+        return
+    }
+
+    console.log(movie)
+
     return (
-        <section className={`section ${styles.hero}`}>
-            <div className="container">
-                <FeaturedSpan>✦ Featured Movie</FeaturedSpan>
-                <h1 className={styles.title}>{movie.name}</h1>
-                <div className={styles.wrapper}>
-                    <span className={styles.rating}><FaStar className={styles.star} />{movie.rating}</span> <br />
-                    <div className={styles.dot}></div>
-                    <span className={styles.info}>{movie.release}</span>
-                    <div className={styles.dot}></div>
-                    <ul className={styles.genres}>
-                        {movie.genre.length > 0 ? movie.genre.map((genre, index) => <li key={index} className={styles.genre}>{genre}</li>) : "genres not found"}
-                    </ul>
-                </div>
+        <section style={{ backgroundImage: `url(${movie.image})` }} className={`section ${styles.hero}`}>
+            <div className={styles.overlay}>
+                <div className="container">
+                    <FeaturedSpan>✦ Featured Movie</FeaturedSpan>
+                    <h1 className={styles.title}>{movie.title}</h1>
+                    <div className={styles.wrapper}>
+                        <span className={styles.rating}><FaStar className={styles.star} />{movie.vote_average}</span> <br />
+                        <div className={styles.dot}></div>
+                        <span className={styles.info}>{movie.release}</span>
+                        <div className={styles.dot}></div>
+                        <ul className={styles.genres}>
+                            {movie?.genres?.length > 0 ? movie?.genres?.map((genre, index) => <li key={index} className={styles.genre}>{genre.name}</li>) : "genres not found"}
+                        </ul>
+                    </div>
 
-                <p className={styles.description}>
-                    {movie.description}
-                </p>
+                    <p className={styles.description}>
+                        {movie.overview}
+                    </p>
 
-                <div className={styles.wrapper}>
-                    <Button $primary>▶ Watch Trailer</Button>
-                    <Button>＋Add to Favorites</Button>
+                    <div className={styles.wrapper}>
+                        <Button $primary>▶ Watch Trailer</Button>
+                        <Button>＋Add to Favorites</Button>
+                    </div>
                 </div>
             </div>
-        </section>
+        </section >
     )
 }
 
